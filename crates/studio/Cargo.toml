@@ -1,0 +1,42 @@
+[package]
+name = "studio"
+description = "Rubrix Studio: the graphical editor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "AGPL-3.0-only AND OFL-1.1"
+publish.workspace = true
+
+[[bin]]
+name = "rubrix-studio"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+asset-cache.workspace = true
+assets.workspace = true
+authoring.workspace = true
+egui.workspace = true
+game-interface.workspace = true
+glam.workspace = true
+gpu.workspace = true
+import.workspace = true
+kit.workspace = true
+level-format.workspace = true
+panels.workspace = true
+project-format.workspace = true
+renderer.workspace = true
+scenes.workspace = true
+seat.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+supervisor.workspace = true
+window.workspace = true
+
+[dev-dependencies]
+test-games.workspace = true
+
+[build-dependencies]
+product-icon.workspace = true

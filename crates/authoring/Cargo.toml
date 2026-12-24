@@ -1,0 +1,25 @@
+[package]
+name = "authoring"
+description = "Checked scene operations and deterministic local builds"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "AGPL-3.0-only"
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+game-interface.workspace = true
+asset-cache.workspace = true
+assets.workspace = true
+blake3.workspace = true
+compress.workspace = true
+glam.workspace = true
+import.workspace = true
+level-format.workspace = true
+project-format.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true

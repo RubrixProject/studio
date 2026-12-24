@@ -1,0 +1,67 @@
+# `resolver`, [workspace.package] and [workspace.lints] are the same in every repository (`dev deps` checks this).
+#
+# The Cargo.toml of a crate, in crates/<name>/, starts like this:
+#   [package]
+#   name = "<name>"
+#   version.workspace = true
+#   edition.workspace = true
+#   rust-version.workspace = true
+#   publish.workspace = true
+#   [lints]
+#   workspace = true
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+# Every dependency of this repository, once. Crates write `name.workspace = true`.
+# Versions of outside crates come from workspace/deps.toml. Crates of other repositories need path and version:
+#   some-crate = { path = "../contracts/crates/some-crate", version = "0.1.0" }
+[workspace.dependencies]
+product-icon = {path = "../engine/crates/product-icon", version = "0.1.0"}
+postcard = {version = "=1.2.0", default-features = false, features = ["alloc"]}
+png = "=0.18.1"
+ring = "=0.17.14"
+package-format = {path = "../contracts/crates/package-format", version = "0.1.0"}
+game-interface = { path = "../contracts/crates/game-interface", version = "0.1.0" }
+serde = { version = "=1.0.230", features = ["derive"] }
+schemars = "=1.2.3"
+base64 = {version = "=0.23.1", default-features = false, features = ["std"]}
+rmcp = {version = "=3.15.0", default-features = false, features = ["server","transport-io"]}
+tokio = {version = "=1.54.2", default-features = false, features = ["rt", "macros","time","io-std"]}
+serde_json = "=1.0.157"
+glam = { version = "=0.34.3", default-features = false, features = ["bytemuck","f64","i32","libm","std"] }
+blake3 = { version = "=1.8.9", default-features = false }
+authoring = { path = "crates/authoring", version = "0.1.0" }
+egui = { version = "=0.38.1", default-features = false, features = ["bytemuck"] }
+gpu = { path = "../engine/crates/gpu", version = "0.1.0" }
+import = { path = "../engine/crates/import", version = "0.1.0" }
+assets = { path = "../engine/crates/assets", version = "0.1.0" }
+asset-cache = { path = "../engine/crates/asset-cache", version = "0.1.0" }
+compress = { path = "../engine/crates/compress", version = "0.1.0" }
+kit = { path = "crates/kit", version = "0.1.0" }
+panels = { path = "../engine/crates/panels", version = "0.1.0" }
+renderer = { path = "../engine/crates/renderer", version = "0.1.0" }
+scenes = { path = "../engine/crates/scenes", version = "0.1.0" }
+sandbox = { path = "../engine/crates/sandbox", version = "0.1.0" }
+seat = { path = "../engine/crates/seat", version = "0.1.0" }
+test-games = { path = "../engine/crates/test-games", version = "0.1.0" }
+supervisor = { path = "../engine/crates/supervisor", version = "0.1.0" }
+window = { path = "../engine/crates/window", version = "0.1.0" }
+level-format = { path = "../contracts/crates/level-format", version = "0.1.0" }
+project-format = { path = "../contracts/crates/project-format", version = "0.1.0" }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "warn"
+unwrap_used = "warn"
+dbg_macro = "warn"
+todo = "warn"
